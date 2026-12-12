@@ -166,7 +166,7 @@ with tab4:
         total_kwh = df["Total kWh"].sum()
         base_bill, _, _ = calculate_bill(total_kwh, False)
         st.subheader("☀️ Rooftop Solar Recommendation")
-                rec_kw = max(1.0, round(total_kwh / 120, 1))
+        rec_kw = max(1.0, round(total_kwh / 120, 1))
         est_solar_cost = rec_kw * 55000
         solar_payback_yrs = round(est_solar_cost / (base_bill * 12), 1) if base_bill > 0 else 0
         s1, s2, s3 = st.columns(3)
