@@ -166,4 +166,21 @@ with tab4:
         total_kwh = df["Total kWh"].sum()
         base_bill, _, _ = calculate_bill(total_kwh, False)
         st.subheader("☀️ Rooftop Solar Recommendation")
+                rec_kw = max(1.0, round(total_kwh / 120, 1))
+        est_solar_cost = rec_kw * 55000
+        solar_payback_yrs = round(est_solar_cost / (base_bill * 12), 1) if base_bill > 0 else 0
+        s1, s2, s3 = st.columns(3)
+        s1.metric("Recommended Solar", f"{rec_kw} kW")
+        s2.metric("Est. Setup Cost", f"₹{est_solar_cost:,.0f}")
+        s3.metric("Payback Period", f"{solar_payback_yrs} Yrs")
+        co2_kg = total_kwh * 0.82
+        trees_needed = max(1, round(co2_kg / 1.8))
+        st.info(f"🌍 **Environmental Impact:** Your monthly usage emits **{co2_kg:.1f} kg of CO₂**, which requires **{trees_needed} mature trees** to absorb each month.")
+        st.divider()
+        st.subheader("📥 Download Project Report")
+        report_text = "VOLTWISE HOUSEHOLD ENERGY AUDIT REPORT\n" + f"Total Monthly Consumption: {total_kwh:.2f} kWh\n" + f"Estimated Standard Bill: Rs. {base_bill:,.2f}\n" + f"Recommended Solar System: {rec_kw} kW\n" + f"Monthly Carbon Footprint: {co2_kg:.2f} kg CO2\n\n" + df.to_string(index=False)
+        d1, d2 = st.columns(2)
+        d1.download_button("📄 Download Audit (.TXT)", report_text, "VoltWise_Audit_Report.txt", use_container_width=True)
+        d2.download_button("📊 Download Data (.CSV)", df.to_csv(index=False), "VoltWise_Data.csv", use_container_width=True)
+
         
